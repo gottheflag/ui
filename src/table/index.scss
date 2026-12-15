@@ -27,7 +27,24 @@
 
 			text-align: start;
 			text-overflow: ellipsis;
+			vertical-align: middle;
+		}
+
+		// Headers stay on one line; cells wrap (before: every cell was
+		// nowrap + overflow hidden, so long values were cut off silently).
+		th {
 			white-space: nowrap;
+		}
+
+		:scope.ui-nowrap :is(th, td) {
+			white-space: nowrap;
+		}
+
+		// Numbers align on their digits.
+		:is(th, td).ui-num,
+		:scope[data-numeric] :is(th, td):not(:first-child) {
+			text-align: end;
+			font-variant-numeric: tabular-nums;
 		}
 	}
 }
@@ -44,14 +61,31 @@
 				solid var(--ui-table-border, ButtonBorder);
 		}
 
+		// Rows on the grid: 40px header, 48px rows (12/16px padding around a
+		// 20px line), was 14px ÷ 8px with 28px sides.
+		:is(th, td) {
+			padding-inline: var(--ui-table-padding, 1rem);
+			line-height: var(--ui-text-sm-lh, 1.25rem);
+		}
+
 		th {
-			padding-block: calc(var(--ui-table-padding, 1.75rem) / 2);
-			padding-inline: var(--ui-table-padding, 1.75rem);
+			padding-block: var(--ui-space-2, 0.5rem);
+			font-size: var(--ui-text-xs, 0.75rem);
+			font-weight: 600;
+			color: var(--ui-table-muted, GrayText);
+			text-align: start;
 		}
 
 		td {
-			padding-block: calc(var(--ui-table-padding, 1.75rem) / 3.5);
-			padding-inline: var(--ui-table-padding, 1.75rem);
+			padding-block: calc((var(--ui-space-12, 3rem) - var(--ui-text-sm-lh, 1.25rem)) / 2 - var(--ui-table-border-width, 0.0625rem) / 2);
+		}
+
+		:scope.ui-compact td {
+			padding-block: calc((var(--ui-space-10, 2.5rem) - var(--ui-text-sm-lh, 1.25rem)) / 2 - var(--ui-table-border-width, 0.0625rem) / 2);
+		}
+
+		:scope > tbody > tr:not(:last-child) > :is(th, td) {
+			border-block-end: var(--ui-table-border-width, 0.0625rem) solid color-mix(in oklch, var(--ui-table-border, ButtonBorder) 60%, transparent);
 		}
 
 		@media (hover: hover) and (pointer: fine) {
@@ -80,9 +114,29 @@
 		:scope > tbody:empty::after {
 			content: attr(data-no-data);
 			display: block;
-			padding: var(--ui-table-padding, 1.75rem);
+			padding: var(--ui-table-padding, 1rem);
 			color: var(--ui-table-muted, GrayText);
 			text-align: center;
+		}
+	}
+}
+
+// Wrap a table in .ui-table-wrap to scroll it sideways on small screens
+// instead of overflowing the page; the frame (border, radius) moves to the
+// wrapper so it does not scroll away.
+@layer components {
+	.ui-table-wrap {
+		overflow-x: auto;
+		max-inline-size: 100%;
+		border: var(--ui-table-border-width, 0.0625rem) solid var(--ui-table-border, ButtonBorder);
+		border-radius: var(--ui-table-radius, 0.75rem);
+		background: var(--ui-table-bg, Canvas);
+		scrollbar-width: thin;
+
+		& > table {
+			inline-size: 100%;
+			border: 0;
+			border-radius: 0;
 		}
 	}
 }

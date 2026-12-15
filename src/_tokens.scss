@@ -1,0 +1,111 @@
+// Foundations: the one place every size in the library comes from.
+//
+// Before this file, each component wrote its own numbers (27 distinct rem
+// values, several off any grid: 0.35rem, 0.15rem, 0.4375rem, 2.1875rem…), so
+// a button, an input and a select placed side by side were 40px, 38px and
+// 40px tall with three different corner radii. Everything below is a multiple
+// of one unit, and components derive the rest (inner padding, inner radius,
+// icon gaps) with formulas instead of hand-written values.
+//
+// Rules
+// - Outer boxes (control heights, spacing between boxes) sit on the 4px grid.
+// - Inner padding is derived from the outer box and the text box (`1lh`,
+//   `1cap`), so text is optically centred whatever the font.
+// - Parts that live inside text (kbd, code, badges, inline icons) use `em`, so
+//   they follow the text they are in instead of a fixed size.
+// - Radii of nested boxes are concentric: inner = outer − inset.
+
+@layer base {
+	:root {
+		// Grid unit. Change it to make the whole library denser or looser.
+		--ui-unit: 0.25rem;
+
+		// Spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64 px at 16px root).
+		--ui-space-1: calc(var(--ui-unit) * 1);
+		--ui-space-2: calc(var(--ui-unit) * 2);
+		--ui-space-3: calc(var(--ui-unit) * 3);
+		--ui-space-4: calc(var(--ui-unit) * 4);
+		--ui-space-5: calc(var(--ui-unit) * 5);
+		--ui-space-6: calc(var(--ui-unit) * 6);
+		--ui-space-8: calc(var(--ui-unit) * 8);
+		--ui-space-10: calc(var(--ui-unit) * 10);
+		--ui-space-12: calc(var(--ui-unit) * 12);
+		--ui-space-16: calc(var(--ui-unit) * 16);
+
+		// Control heights shared by buttons, inputs, selects, and every UIX
+		// field: a button next to an input is always the same height.
+		--ui-control-xs: calc(var(--ui-unit) * 6); // 24px — WCAG 2.5.8 minimum target
+		--ui-control-sm: calc(var(--ui-unit) * 8); // 32px
+		--ui-control-md: calc(var(--ui-unit) * 10); // 40px
+		--ui-control-lg: calc(var(--ui-unit) * 12); // 48px
+
+		// Type scale: every line height is a multiple of the unit.
+		--ui-text-xs: 0.75rem;
+		--ui-text-xs-lh: 1rem;
+		--ui-text-sm: 0.875rem;
+		--ui-text-sm-lh: 1.25rem;
+		--ui-text-md: 1rem;
+		--ui-text-md-lh: 1.5rem;
+		--ui-text-lg: 1.125rem;
+		--ui-text-lg-lh: 1.75rem;
+		--ui-text-xl: 1.25rem;
+		--ui-text-xl-lh: 1.75rem;
+		--ui-text-2xl: 1.5rem;
+		--ui-text-2xl-lh: 2rem;
+		--ui-text-3xl: 1.875rem;
+		--ui-text-3xl-lh: 2.25rem;
+		--ui-text-4xl: 2.25rem;
+		--ui-text-4xl-lh: 2.5rem;
+
+		// Radius scale. --ui-radius stays the single knob; the rest follow it.
+		--ui-radius-sm: calc(var(--ui-radius, 0.5rem) / 2);
+		--ui-radius-lg: calc(var(--ui-radius, 0.5rem) * 1.5);
+		--ui-radius-xl: calc(var(--ui-radius, 0.5rem) * 2);
+		--ui-radius-full: 62rem;
+
+		// Icons: one size per control size, on the grid.
+		--ui-icon-xs: 0.75rem;
+		--ui-icon-sm: 1rem;
+		--ui-icon-md: 1rem;
+		--ui-icon-lg: 1.25rem;
+
+		// Elevation, on the grid as well.
+		--ui-shadow-sm:
+			0 0.0625rem 0.125rem color-mix(in oklch, var(--ui-shadow-color, GrayText) 8%, transparent);
+		--ui-shadow-md:
+			0 0.25rem 0.75rem -0.25rem color-mix(in oklch, var(--ui-shadow-color, GrayText) 14%, transparent),
+			0 0 0 0.0625rem color-mix(in oklch, var(--ui-shadow-color, GrayText) 6%, transparent);
+		--ui-shadow-lg:
+			0 1rem 2rem -0.5rem color-mix(in oklch, var(--ui-shadow-color, GrayText) 18%, transparent),
+			0 0.25rem 0.5rem -0.25rem color-mix(in oklch, var(--ui-shadow-color, GrayText) 8%, transparent),
+			0 0 0 0.0625rem color-mix(in oklch, var(--ui-shadow-color, GrayText) 6%, transparent);
+
+		// Motion.
+		--ui-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+		--ui-ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+
+		// Text colour on top of the accent and semantic colours. Computed from
+		// the colour itself, so a brand colour never ends up with unreadable
+		// text: dark text on light colours, white text on dark ones.
+		--ui-on-primary: var(--ui-bg, Canvas);
+		--ui-on-accent: white;
+		--ui-on-success: white;
+		--ui-on-info: white;
+		--ui-on-warning: black;
+		--ui-on-error: white;
+	}
+
+	@supports (color: oklch(from white l c h)) {
+		:root {
+			// L below 0.66 → white, otherwise black. The factor makes it a switch:
+			// with ×1000 a colour near the threshold (GTF info #5b9be6, L 0.68)
+			// fell inside the blend band and got grey text.
+			--ui-on-primary: oklch(from var(--ui-primary) clamp(0, (0.66 - l) * 1000000, 1) 0 0);
+			--ui-on-accent: oklch(from var(--ui-accent, AccentColor) clamp(0, (0.66 - l) * 1000000, 1) 0 0);
+			--ui-on-success: oklch(from var(--ui-success) clamp(0, (0.66 - l) * 1000000, 1) 0 0);
+			--ui-on-info: oklch(from var(--ui-info) clamp(0, (0.66 - l) * 1000000, 1) 0 0);
+			--ui-on-warning: oklch(from var(--ui-warning) clamp(0, (0.66 - l) * 1000000, 1) 0 0);
+			--ui-on-error: oklch(from var(--ui-error) clamp(0, (0.66 - l) * 1000000, 1) 0 0);
+		}
+	}
+}

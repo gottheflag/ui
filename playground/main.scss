@@ -15,11 +15,14 @@
 @use "../src/divider";
 @use "../src/dock";
 @use "../src/drawer";
+@use "../src/empty";
+@use "../src/field";
 @use "../src/fieldset";
 @use "../src/file";
 @use "../src/input";
 @use "../src/keyboard";
 @use "../src/link";
+@use "../src/list";
 @use "../src/loader";
 @use "../src/menu";
 @use "../src/number";
@@ -29,8 +32,11 @@
 @use "../src/range";
 @use "../src/ribbon";
 @use "../src/scrollbar";
+@use "../src/segmented";
 @use "../src/select";
 @use "../src/sidebar";
+@use "../src/skeleton";
+@use "../src/stat";
 @use "../src/table";
 @use "../src/text";
 @use "../src/textarea";

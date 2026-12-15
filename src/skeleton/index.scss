@@ -1,0 +1,43 @@
+@use "../layers";
+@use "../mixins" as ui;
+
+// Skeleton: placeholder shapes while content loads. Text lines are 1em tall
+// inside a 1lh row, so a skeleton paragraph has the height of the real one.
+@layer components {
+	.ui-skeleton {
+		display: block;
+		min-block-size: 1lh;
+		border-radius: var(--ui-nested-radius, var(--ui-radius, 0.5rem));
+		background:
+			linear-gradient(90deg, transparent, color-mix(in oklch, var(--ui-bg, Canvas) 60%, transparent), transparent) 0 0 / 50% 100% no-repeat,
+			color-mix(in oklch, var(--ui-fg, CanvasText) 8%, var(--ui-bg, Canvas));
+		animation: ui-skeleton 1.4s var(--ui-ease-in-out, ease-in-out) infinite;
+		color: transparent;
+
+		&.ui-text {
+			block-size: 1em;
+			margin-block: calc((1lh - 1em) / 2);
+			min-block-size: 0;
+			border-radius: var(--ui-radius-sm, 0.25rem);
+		}
+
+		&.ui-circle {
+			aspect-ratio: 1;
+			border-radius: 50%;
+		}
+
+		@include ui.reduced-motion {
+			animation: none;
+		}
+	}
+
+	@keyframes ui-skeleton {
+		from {
+			background-position: -100% 0, 0 0;
+		}
+
+		to {
+			background-position: 200% 0, 0 0;
+		}
+	}
+}

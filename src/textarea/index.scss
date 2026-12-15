@@ -8,11 +8,23 @@
 	textarea {
 		box-sizing: border-box;
 		min-inline-size: 0;
-		min-block-size: 1.5lh;
-		padding: var(--ui-textarea-padding, 0.25rem 0.75rem);
+		// Same text inset as a 40px input, so a textarea under an input lines up.
+		padding-block: var(--ui-textarea-padding-block, calc((var(--ui-control-md, 2.5rem) - 1lh) / 2 - var(--ui-border-width, 0.0625rem)));
+		padding-inline: var(--ui-textarea-padding-inline, round(nearest, calc((var(--ui-control-md, 2.5rem) - 1cap) / 2 - var(--ui-border-width, 0.0625rem)), 1px));
+		font-size: var(--ui-text-sm, 0.875rem);
+		line-height: var(--ui-text-sm-lh, 1.25rem);
+		min-block-size: calc(var(--ui-control-md, 2.5rem) * 2);
 
-		font: inherit;
-		border-radius: var(--ui-textarea-radius, 0.375rem);
+		font-family: inherit;
+		border-radius: var(--ui-nested-radius, var(--ui-textarea-radius, 0.5rem));
+
+		@media (pointer: coarse) {
+			font-size: max(1rem, var(--ui-text-sm, 0.875rem));
+		}
+
+		&[aria-invalid="true"] {
+			border-color: var(--ui-error, red);
+		}
 		resize: auto;
 
 		&.ui-responsive {

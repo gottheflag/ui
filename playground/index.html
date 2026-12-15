@@ -46,6 +46,8 @@
 							class="ui-sidebar__label">Color</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#datetime" data-playground-link aria-label="Datetime"><span class="ui-sidebar__icon lab-nav-icon"
 							aria-hidden="true">Dt</span><span class="ui-sidebar__label">Datetime</span></a>
+					<a class="ui-btn ui-ghost ui-sidebar__item" href="#field" data-playground-link aria-label="Field"><span class="ui-sidebar__icon lab-nav-icon"
+							aria-hidden="true">Fd</span><span class="ui-sidebar__label">Field</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#fieldset" data-playground-link aria-label="Fieldset"><span class="ui-sidebar__icon lab-nav-icon"
 							aria-hidden="true">Fs</span><span class="ui-sidebar__label">Fieldset</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#file" data-playground-link
@@ -70,6 +72,8 @@
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#range" data-playground-link
 						aria-label="Range"><span class="ui-sidebar__icon lab-nav-icon" aria-hidden="true">Rg</span><span
 							class="ui-sidebar__label">Range</span></a>
+					<a class="ui-btn ui-ghost ui-sidebar__item" href="#segmented" data-playground-link aria-label="Segmented"><span class="ui-sidebar__icon lab-nav-icon"
+							aria-hidden="true">Sg</span><span class="ui-sidebar__label">Segmented</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#select" data-playground-link aria-label="Select"><span class="ui-sidebar__icon lab-nav-icon"
 							aria-hidden="true">Se</span><span class="ui-sidebar__label">Select</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#textarea" data-playground-link aria-label="Textarea"><span class="ui-sidebar__icon lab-nav-icon"
@@ -129,13 +133,21 @@
 							aria-hidden="true">Ac</span><span class="ui-sidebar__label">Accordion</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#dialog" data-playground-link aria-label="Dialog"><span class="ui-sidebar__icon lab-nav-icon"
 							aria-hidden="true">Dl</span><span class="ui-sidebar__label">Dialog</span></a>
+					<a class="ui-btn ui-ghost ui-sidebar__item" href="#empty" data-playground-link aria-label="Empty"><span class="ui-sidebar__icon lab-nav-icon"
+							aria-hidden="true">Em</span><span class="ui-sidebar__label">Empty</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#loader" data-playground-link aria-label="Loader"><span class="ui-sidebar__icon lab-nav-icon"
 							aria-hidden="true">Ld</span><span class="ui-sidebar__label">Loader</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#progress" data-playground-link aria-label="Progress"><span class="ui-sidebar__icon lab-nav-icon"
 							aria-hidden="true">Pg</span><span class="ui-sidebar__label">Progress</span></a>
+					<a class="ui-btn ui-ghost ui-sidebar__item" href="#skeleton" data-playground-link aria-label="Skeleton"><span class="ui-sidebar__icon lab-nav-icon"
+							aria-hidden="true">Sk</span><span class="ui-sidebar__label">Skeleton</span></a>
 				</div>
 				<div class="ui-sidebar__group lab-nav-group">
 					<span class="ui-sidebar__group-label">Data</span>
+					<a class="ui-btn ui-ghost ui-sidebar__item" href="#list" data-playground-link aria-label="List"><span class="ui-sidebar__icon lab-nav-icon"
+							aria-hidden="true">Ls</span><span class="ui-sidebar__label">List</span></a>
+					<a class="ui-btn ui-ghost ui-sidebar__item" href="#stat" data-playground-link aria-label="Stat"><span class="ui-sidebar__icon lab-nav-icon"
+							aria-hidden="true">St</span><span class="ui-sidebar__label">Stat</span></a>
 					<a class="ui-btn ui-ghost ui-sidebar__item" href="#table" data-playground-link
 						aria-label="Table"><span class="ui-sidebar__icon lab-nav-icon" aria-hidden="true">Tb</span><span
 							class="ui-sidebar__label">Table</span></a>
@@ -381,7 +393,7 @@
 					</section>
 
 					<section id="button" class="lab-component" data-playground-component
-						data-playground-search="button action semantic subtle outline ghost dashed states">
+						data-playground-search="button action semantic subtle outline ghost dashed states group">
 						<header>
 							<h2>Button</h2><span class="lab-contract">button / .ui-btn</span>
 						</header>
@@ -399,6 +411,7 @@
 							<span class="ui-badge ui-subtle ui-pill">script-free disabled anchor</span>
 							<span class="ui-badge ui-subtle ui-pill">disabled</span>
 							<span class="ui-badge ui-subtle ui-pill">focus-visible</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-group</span>
 						</div>
 						<div class="lab-preview lab-stack">
 							<div class="lab-row">
@@ -424,6 +437,18 @@
 								<button type="button" class="ui-info ui-subtle">Info subtle</button>
 								<button type="button" class="ui-warning ui-subtle">Warning subtle</button>
 								<button type="button" class="ui-error ui-subtle">Error subtle</button>
+							</div>
+							<div class="lab-row">
+								<div class="ui-group" role="group" aria-label="Pagination">
+									<button type="button" class="ui-outline">Previous</button>
+									<button type="button" class="ui-outline" aria-pressed="true">1</button>
+									<button type="button" class="ui-outline">2</button>
+									<button type="button" class="ui-outline">Next</button>
+								</div>
+								<div class="ui-group" role="group" aria-label="Copy">
+									<input value="GTF{example}" readonly aria-label="Flag">
+									<button type="button">Copy</button>
+								</div>
 							</div>
 						</div>
 					</section>
@@ -458,7 +483,7 @@
 					</section>
 
 					<section id="carousel" class="lab-component" data-playground-component
-						data-playground-search="carousel scope layout track">
+						data-playground-search="carousel scope layout track slides">
 						<header>
 							<h2>Carousel</h2><span class="lab-contract">.ui-carousel</span>
 						</header>
@@ -470,8 +495,9 @@
 							<span class="ui-badge ui-subtle ui-pill">sibling-index/count</span>
 							<span class="ui-badge ui-subtle ui-pill">reduced motion</span>
 							<span class="ui-badge ui-subtle ui-pill">LTR/RTL</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-slides (radios, no script)</span>
 						</div>
-						<div class="lab-preview">
+						<div class="lab-preview lab-stack">
 							<div class="ui-carousel lab-carousel" data-duration="4000">
 								<article class="ui-card ui-vertical"><strong>One</strong><span>First item</span>
 								</article>
@@ -481,6 +507,22 @@
 								</article>
 								<article class="ui-card ui-vertical"><strong>Four</strong><span>Fourth item</span>
 								</article>
+							</div>
+							<div class="ui-slides" role="region" aria-roledescription="carousel" aria-label="Tips">
+								<div class="ui-slides-track">
+									<article class="ui-card ui-vertical"><strong>Tip 1</strong><span>Read the brief twice.</span></article>
+									<article class="ui-card ui-vertical"><strong>Tip 2</strong><span>Try first, open a hint later.</span></article>
+									<article class="ui-card ui-vertical"><strong>Tip 3</strong><span>Write down how you solved it.</span></article>
+								</div>
+								<div class="ui-slides-controls">
+									<span class="ui-slides-prev"><label for="lab-tip-3" aria-label="Previous">‹</label><label for="lab-tip-1" aria-label="Previous">‹</label><label for="lab-tip-2" aria-label="Previous">‹</label></span>
+									<span class="ui-slides-dots">
+										<input type="radio" name="lab-tip" id="lab-tip-1" checked aria-label="1 / 3">
+										<input type="radio" name="lab-tip" id="lab-tip-2" aria-label="2 / 3">
+										<input type="radio" name="lab-tip" id="lab-tip-3" aria-label="3 / 3">
+									</span>
+									<span class="ui-slides-next"><label for="lab-tip-2" aria-label="Next">›</label><label for="lab-tip-3" aria-label="Next">›</label><label for="lab-tip-1" aria-label="Next">›</label></span>
+								</div>
 							</div>
 						</div>
 					</section>
@@ -723,6 +765,65 @@
 						</div>
 					</section>
 
+					<section id="empty" class="lab-component" data-playground-component
+						data-playground-search="empty state placeholder nothing icon title actions plain">
+						<header>
+							<h2>Empty</h2><span class="lab-contract">.ui-empty</span>
+						</header>
+						<div class="lab-features" aria-label="empty features">
+							<span class="ui-badge ui-subtle ui-pill">icon / title / text / actions</span>
+							<span class="ui-badge ui-subtle ui-pill">h2–h4 or .ui-empty-title</span>
+							<span class="ui-badge ui-subtle ui-pill">ui-plain</span>
+						</div>
+						<div class="lab-preview lab-stack">
+							<div class="lab-grid">
+								<div class="ui-empty">
+									<span class="ui-empty-icon"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
+									<h3>No trusted devices</h3>
+									<p>Devices you trust at the authenticator prompt appear here.</p>
+									<div class="ui-empty-actions"><button type="button" class="ui-outline ui-sm">Learn more</button></div>
+								</div>
+								<div class="ui-empty ui-plain">
+									<span class="ui-empty-icon"><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-.8a1 1 0 0 1 1 .8v11a1 1 0 0 1-.4.8 6 6 0 0 1-3.6 1.2c-3 0-5-2-7.33-2q-2 0-3.67.8"/></svg></span>
+									<span class="ui-empty-title">No challenges yet</span>
+									<p>Plain: the same content without the dashed frame.</p>
+								</div>
+							</div>
+						</div>
+					</section>
+					<section id="field" class="lab-component" data-playground-component
+						data-playground-search="field label hint error optional grid check form">
+						<header>
+							<h2>Field</h2><span class="lab-contract">.ui-field</span>
+						</header>
+						<div class="lab-features" aria-label="field features">
+							<span class="ui-badge ui-subtle ui-pill">label + control</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-field-optional</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-field-hint</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-field-error + aria-invalid</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-field-grid</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-field-check</span>
+						</div>
+						<div class="lab-preview lab-stack">
+							<div class="ui-field-grid">
+								<div class="ui-field">
+									<label for="lab-field-name">Name <span class="ui-field-optional">Optional</span></label>
+									<input id="lab-field-name" aria-describedby="lab-field-name-hint" placeholder="Ada Lovelace">
+									<p class="ui-field-hint" id="lab-field-name-hint">Shown on your profile.</p>
+								</div>
+								<div class="ui-field">
+									<label for="lab-field-email">Email</label>
+									<input id="lab-field-email" type="email" value="ada@" aria-invalid="true" aria-describedby="lab-field-email-error">
+									<p class="ui-field-error" id="lab-field-email-error">Enter a full email address.</p>
+								</div>
+							</div>
+							<div class="ui-field">
+								<label for="lab-field-bio">Bio</label>
+								<textarea id="lab-field-bio" rows="2" placeholder="A line about you"></textarea>
+							</div>
+							<label class="ui-field-check"><input type="checkbox" checked><span>Remember me</span></label>
+						</div>
+					</section>
 					<section id="fieldset" class="lab-component" data-playground-component
 						data-playground-search="fieldset legend scope form">
 						<header>
@@ -824,6 +925,50 @@
 						</div>
 					</section>
 
+					<section id="list" class="lab-component" data-playground-component
+						data-playground-search="list rows ranking sessions feed link current meta plain">
+						<header>
+							<h2>List</h2><span class="lab-contract">.ui-list</span>
+						</header>
+						<div class="lab-features" aria-label="list features">
+							<span class="ui-badge ui-subtle ui-pill">leading / content / trailing</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-list-link (whole row)</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-list-meta</span>
+							<span class="ui-badge ui-subtle ui-pill">ui-current</span>
+							<span class="ui-badge ui-subtle ui-pill">ui-plain</span>
+						</div>
+						<div class="lab-preview lab-stack">
+							<div class="lab-grid">
+								<ul class="ui-list">
+									<li>
+										<span class="ui-avatar ui-sm">A</span>
+										<div class="ui-list-content"><a class="ui-list-link" href="#list">Alice</a><small class="ui-list-meta">12 solves</small></div>
+										<strong>1,240</strong>
+									</li>
+									<li class="ui-current" aria-current="true">
+										<span class="ui-avatar ui-sm">B</span>
+										<div class="ui-list-content"><a class="ui-list-link" href="#list">Bob (you)</a><small class="ui-list-meta">9 solves</small></div>
+										<strong>980</strong>
+									</li>
+									<li>
+										<span class="ui-avatar ui-sm">C</span>
+										<div class="ui-list-content"><a class="ui-list-link" href="#list">Carol</a><small class="ui-list-meta">7 solves</small></div>
+										<strong>760</strong>
+									</li>
+								</ul>
+								<ul class="ui-list ui-plain">
+									<li>
+										<div class="ui-list-content"><span>Firefox on Windows</span><small class="ui-list-meta">This session</small></div>
+										<span class="ui-badge ui-success ui-subtle">Active</span>
+									</li>
+									<li class="ui-current" aria-current="true">
+										<div class="ui-list-content"><span>Safari on iPhone</span><small class="ui-list-meta">2 hours ago</small></div>
+										<button type="button" class="ui-ghost ui-xs">End</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</section>
 					<section id="loader" class="lab-component" data-playground-component
 						data-playground-search="loader ring dual breath bar dots scope">
 						<header>
@@ -1042,6 +1187,55 @@
 						</div>
 					</section>
 
+					<section id="segmented" class="lab-component" data-playground-component
+						data-playground-search="segmented control toggle radio checkbox tabs choices sizes block">
+						<header>
+							<h2>Segmented</h2><span class="lab-contract">.ui-segmented</span>
+						</header>
+						<div class="lab-features" aria-label="segmented features">
+							<span class="ui-badge ui-subtle ui-pill">radio (one) / checkbox (many)</span>
+							<span class="ui-badge ui-subtle ui-pill">links / buttons</span>
+							<span class="ui-badge ui-subtle ui-pill">xs / sm / md / lg</span>
+							<span class="ui-badge ui-subtle ui-pill">ui-block</span>
+							<span class="ui-badge ui-subtle ui-pill">track focus ring</span>
+						</div>
+						<div class="lab-preview lab-stack">
+							<div class="lab-row">
+								<div class="ui-segmented" role="radiogroup" aria-label="Status">
+									<label><input type="radio" name="lab-seg-status" checked><span>All</span></label>
+									<label><input type="radio" name="lab-seg-status"><span>Unsolved</span></label>
+									<label><input type="radio" name="lab-seg-status"><span>Solved</span></label>
+								</div>
+								<div class="ui-segmented" role="group" aria-label="Difficulty">
+									<label><input type="checkbox" checked><span>Easy</span></label>
+									<label><input type="checkbox" checked><span>Medium</span></label>
+									<label><input type="checkbox"><span>Hard</span></label>
+								</div>
+							</div>
+							<div class="lab-row">
+								<div class="ui-segmented ui-xs" role="radiogroup" aria-label="Range xs">
+									<label><input type="radio" name="lab-seg-xs" checked><span>12w</span></label>
+									<label><input type="radio" name="lab-seg-xs"><span>6m</span></label>
+									<label><input type="radio" name="lab-seg-xs"><span>All</span></label>
+								</div>
+								<div class="ui-segmented ui-sm" role="radiogroup" aria-label="Range sm">
+									<label><input type="radio" name="lab-seg-sm" checked><span>12w</span></label>
+									<label><input type="radio" name="lab-seg-sm"><span>6m</span></label>
+									<label><input type="radio" name="lab-seg-sm"><span>All</span></label>
+								</div>
+								<div class="ui-segmented ui-lg" role="radiogroup" aria-label="Range lg">
+									<label><input type="radio" name="lab-seg-lg" checked><span>12w</span></label>
+									<label><input type="radio" name="lab-seg-lg"><span>6m</span></label>
+									<label><input type="radio" name="lab-seg-lg"><span>All</span></label>
+								</div>
+							</div>
+							<nav class="ui-segmented ui-block" aria-label="Sections">
+								<a href="#segmented" aria-current="page">Overview</a>
+								<a href="#segmented">Activity</a>
+								<a href="#segmented">Settings</a>
+							</nav>
+						</div>
+					</section>
 					<section id="select" class="lab-component" data-playground-component
 						data-playground-search="select optgroup subtle outline dashed ghost">
 						<header>
@@ -1125,6 +1319,60 @@
 						</div>
 					</section>
 
+					<section id="skeleton" class="lab-component" data-playground-component
+						data-playground-search="skeleton loading placeholder shimmer text circle">
+						<header>
+							<h2>Skeleton</h2><span class="lab-contract">.ui-skeleton</span>
+						</header>
+						<div class="lab-features" aria-label="skeleton features">
+							<span class="ui-badge ui-subtle ui-pill">block</span>
+							<span class="ui-badge ui-subtle ui-pill">ui-text (1em in 1lh)</span>
+							<span class="ui-badge ui-subtle ui-pill">ui-circle</span>
+							<span class="ui-badge ui-subtle ui-pill">reduced motion</span>
+						</div>
+						<div class="lab-preview lab-stack">
+							<div class="lab-row" style="align-items: start">
+								<span class="ui-skeleton ui-circle" style="inline-size: 2.5rem"></span>
+								<div class="lab-stack" style="flex: 1; gap: 0">
+									<span class="ui-skeleton ui-text" style="inline-size: 40%"></span>
+									<span class="ui-skeleton ui-text"></span>
+									<span class="ui-skeleton ui-text" style="inline-size: 75%"></span>
+								</div>
+							</div>
+							<div class="ui-skeleton" style="block-size: 6rem"></div>
+						</div>
+					</section>
+					<section id="stat" class="lab-component" data-playground-component
+						data-playground-search="stat statistic number kpi label value meta up down">
+						<header>
+							<h2>Stat</h2><span class="lab-contract">.ui-stats / .ui-stat</span>
+						</header>
+						<div class="lab-features" aria-label="stat features">
+							<span class="ui-badge ui-subtle ui-pill">dl > div > dt + dd</span>
+							<span class="ui-badge ui-subtle ui-pill">.ui-stat-meta</span>
+							<span class="ui-badge ui-subtle ui-pill">ui-up / ui-down</span>
+							<span class="ui-badge ui-subtle ui-pill">icon in dt</span>
+						</div>
+						<div class="lab-preview lab-stack">
+							<dl class="ui-stats">
+								<div class="ui-stat">
+									<dt><svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-.8a1 1 0 0 1 1 .8v11a1 1 0 0 1-.4.8 6 6 0 0 1-3.6 1.2c-3 0-5-2-7.33-2q-2 0-3.67.8"/></svg> Points</dt>
+									<dd>1,240</dd>
+									<span class="ui-stat-meta ui-up">+120 this week</span>
+								</div>
+								<div class="ui-stat">
+									<dt>Rank</dt>
+									<dd>#14</dd>
+									<span class="ui-stat-meta ui-down">−3 since Monday</span>
+								</div>
+								<div class="ui-stat">
+									<dt>Solves</dt>
+									<dd>32</dd>
+									<span class="ui-stat-meta">of 140 challenges</span>
+								</div>
+							</dl>
+						</div>
+					</section>
 					<section id="table" class="lab-component" data-playground-component
 						data-playground-search="table scope data striped">
 						<header>

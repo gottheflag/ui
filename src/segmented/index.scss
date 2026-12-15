@@ -1,0 +1,138 @@
+@use "../layers";
+
+// Segmented control: a row of mutually exclusive options built on native
+// radios (or links with aria-current). Keyboard and form behaviour are the
+// browser's own.
+//
+// <div class="ui-segmented" role="radiogroup" aria-label="Status">
+//   <label><input type="radio" name="status" value="all" checked><span>All</span></label>
+//   <label><input type="radio" name="status" value="solved"><span>Solved</span></label>
+// </div>
+// Works with checkboxes too (multi-select toggles): every checked item is
+// raised, and the gap keeps two neighbouring selections apart.
+@layer base {
+	:root {
+		--ui-segmented-gap: var(--ui-space-1, 0.25rem);
+		--ui-segmented-padding: 0.1875rem; // + 1px border = 4px inset
+		--ui-segmented-radius: var(--ui-radius, 0.5rem);
+		--ui-segmented-bg: color-mix(in oklch, var(--ui-fg, CanvasText) 4%, var(--ui-bg, Canvas));
+		--ui-segmented-fg: var(--ui-muted, GrayText);
+		--ui-segmented-hover-bg: color-mix(in oklch, var(--ui-fg, CanvasText) 5%, transparent);
+		--ui-segmented-selected-bg: var(--ui-surface, Canvas);
+		--ui-segmented-selected-fg: var(--ui-fg, CanvasText);
+		--ui-segmented-selected-border: color-mix(in oklch, var(--ui-fg, CanvasText) 16%, transparent);
+	}
+}
+
+@layer components {
+	.ui-segmented {
+		--_ui-h: var(--ui-control-md, 2.5rem);
+		--_ui-pad: var(--ui-segmented-padding, 0.1875rem);
+		--_ui-r: var(--ui-nested-radius, var(--ui-segmented-radius, 0.5rem));
+
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: stretch;
+		gap: var(--ui-segmented-gap, 0.25rem);
+		block-size: var(--_ui-h);
+		padding: var(--_ui-pad);
+		border: var(--ui-border-width, 0.0625rem) solid var(--ui-border, ButtonBorder);
+		border-radius: var(--_ui-r);
+		background: var(--ui-segmented-bg);
+		max-inline-size: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+
+		&.ui-xs {
+			--_ui-h: var(--ui-control-xs, 1.5rem);
+			--_ui-pad: 0.0625rem;
+			& > * { font-size: var(--ui-text-xs, 0.75rem); padding-inline: var(--ui-space-2, 0.5rem); }
+		}
+
+		&.ui-sm {
+			--_ui-h: var(--ui-control-sm, 2rem);
+			--_ui-pad: 0.125rem;
+		}
+
+		&.ui-lg {
+			--_ui-h: var(--ui-control-lg, 3rem);
+			& > * { font-size: var(--ui-text-md, 1rem); padding-inline: var(--ui-space-4, 1rem); }
+		}
+
+		&.ui-block {
+			display: flex;
+
+			& > * {
+				flex: 1 1 0;
+			}
+		}
+
+		& > :is(label, a, button) {
+			position: relative;
+			display: inline-flex;
+			flex: none;
+			align-items: center;
+			justify-content: center;
+			gap: var(--ui-space-2, 0.5rem);
+			padding-inline: var(--ui-space-3, 0.75rem);
+			// Concentric with the track.
+			border-radius: max(calc(var(--_ui-r) - var(--_ui-pad) - var(--ui-border-width, 0.0625rem)), calc(var(--_ui-r) / 2));
+			border: 0;
+			background: transparent;
+			color: var(--ui-segmented-fg, GrayText);
+			font-size: var(--ui-text-sm, 0.875rem);
+			line-height: var(--ui-text-sm-lh, 1.25rem);
+			font-weight: 500;
+			text-decoration: none;
+			white-space: nowrap;
+			cursor: pointer;
+			user-select: none;
+			transition: color var(--ui-animation-speed, 150ms) var(--ui-ease-out, ease), background-color var(--ui-animation-speed, 150ms) var(--ui-ease-out, ease), box-shadow var(--ui-animation-speed, 150ms) var(--ui-ease-out, ease);
+		}
+
+		& > label > input {
+			position: absolute;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		& > :is(label, a, button) > :is(svg, .ui-icon, [class^="gi-"], [class*=" gi-"]) {
+			inline-size: var(--ui-icon-sm, 1rem);
+			block-size: var(--ui-icon-sm, 1rem);
+		}
+
+		@media (hover: hover) and (pointer: fine) {
+			& > :is(label, a, button):hover {
+				background: var(--ui-segmented-hover-bg);
+				color: var(--ui-fg, CanvasText);
+			}
+		}
+
+		& > label:has(input:checked),
+		& > :is(a, button)[aria-current="true"],
+		& > :is(a, button)[aria-current="page"],
+		& > button[aria-pressed="true"] {
+			background: var(--ui-segmented-selected-bg);
+			color: var(--ui-segmented-selected-fg);
+			box-shadow: var(--ui-shadow-sm), inset 0 0 0 var(--ui-border-width, 0.0625rem) var(--ui-segmented-selected-border);
+		}
+
+		// One ring around the track; the focused item shows the hover tint.
+		&:has(> label input:focus-visible, > :is(a, button):focus-visible) {
+			outline: var(--ui-ring-width, 0.125rem) solid var(--ui-ring, Highlight);
+			outline-offset: var(--ui-ring-offset, 0.0625rem);
+		}
+
+		& > label:has(input:focus-visible),
+		& > :is(a, button):focus-visible {
+			outline: none;
+			background-image: linear-gradient(var(--ui-segmented-hover-bg) 0 0);
+			color: var(--ui-fg, CanvasText);
+		}
+
+		& > label:has(input:disabled) {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+	}
+}

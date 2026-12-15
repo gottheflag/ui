@@ -30,27 +30,3 @@
 	initial-value: 0px;
 }
 
-@property --ui-code-font-size {
-	syntax: "<length-percentage>";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-code-radius {
-	syntax: "<length-percentage>";
-	inherits: true;
-	initial-value: 0px;
-}
-
-// <length-percentage>+
-@property --ui-code-padding-block {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-code-padding-inline {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}

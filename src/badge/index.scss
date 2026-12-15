@@ -18,6 +18,7 @@
 
 		white-space: nowrap;
 		user-select: none;
+		text-decoration: none; // a.ui-badge (tag links) was underlined by the link styles
 
 		@include ui.focus-ring(
 			var(--ui-badge-ring, var(--ui-ring, Highlight)),
@@ -35,16 +36,17 @@
 		font-size: var(--ui-badge-font-size, 0.6875rem);
 		font-weight: var(--ui-badge-font-weight, 600);
 
-		@each $variant in success, info, warning, error {
+		@each $variant in accent, success, info, warning, error {
 			&.ui-#{$variant} {
 				--ui-badge-accent: var(--ui-#{$variant}, CanvasText);
+				--ui-badge-on: var(--ui-on-#{$variant}, white);
 				--ui-badge-bg: var(
 					--ui-badge-#{$variant}-bg,
 					var(--ui-badge-accent, CanvasText)
 				);
 				--ui-badge-fg: var(
 					--ui-badge-#{$variant}-fg,
-					var(--ui-badge-base-fg, CanvasText)
+					var(--ui-badge-on, CanvasText)
 				);
 				--ui-badge-border: var(--ui-badge-bg, CanvasText);
 			}
@@ -78,7 +80,7 @@
 			color: var(--ui-badge-accent, CanvasText);
 		}
 
-		@each $variant in success, info, warning, error {
+		@each $variant in accent, success, info, warning, error {
 			&.ui-#{$variant}.ui-subtle {
 				border-color: transparent;
 				background-color: color-mix(
@@ -97,17 +99,52 @@
 		}
 
 		&.ui-pill {
-			padding-inline: 0.5rem;
-			border-radius: 999px;
+			border-radius: var(--ui-radius-full, 62rem);
+		}
+
+		// Sizes on the grid: 16 / 20 / 24px.
+		&.ui-sm {
+			--_ui-h: calc(var(--ui-unit, 0.25rem) * 4);
+			font-size: 0.6875rem;
+			line-height: 0.75rem;
+		}
+
+		&.ui-lg {
+			--_ui-h: calc(var(--ui-unit, 0.25rem) * 6);
+			font-size: var(--ui-text-sm, 0.875rem);
+			line-height: var(--ui-text-sm-lh, 1.25rem);
+		}
+
+		// Inline in running text: follows the text size (em), like <kbd>.
+		&.ui-inline {
+			--_ui-h: auto;
+			font-size: 0.75em;
+			line-height: 1.5;
+			padding-block: 0;
+			padding-inline: 0.5em;
+			vertical-align: 0.125em;
+		}
+
+		& > :is(svg, .ui-icon, [class^="gi-"], [class*=" gi-"]) {
+			inline-size: 1em;
+			block-size: 1em;
+			font-size: 1em;
 		}
 
 		&.ui-dot::before {
 			content: "";
 			flex: 0 0 auto;
-			inline-size: 0.375rem;
-			block-size: 0.375rem;
+			inline-size: 0.5em;
+			block-size: 0.5em;
 			border-radius: 50%;
 			background: currentColor;
 		}
+	}
+}
+
+@layer components {
+	a.ui-badge,
+	a.ui-badge:hover {
+		text-decoration: none;
 	}
 }

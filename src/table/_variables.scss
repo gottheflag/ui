@@ -6,9 +6,9 @@
 
 		--ui-table-border: var(--ui-border, ButtonBorder);
 		--ui-table-border-width: var(--ui-border-width, 0.0625rem);
-		--ui-table-radius: var(--ui-radius, 0.375rem);
+		--ui-table-radius: var(--ui-radius-lg, 0.75rem);
 
-		--ui-table-padding: 1.75rem;
+		--ui-table-padding: var(--ui-space-4, 1rem);
 		--ui-table-head-bg: color-mix(in oklch,
 				var(--ui-table-bg, Canvas),
 				var(--ui-table-fg, CanvasText) 1%);

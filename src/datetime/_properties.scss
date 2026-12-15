@@ -1,5 +1,5 @@
 // <color>
-@property --ui-datetime-arrow {
+@property --ui-datetime-icon {
 	syntax: "<color>";
 	inherits: true;
 	initial-value: transparent;
@@ -18,7 +18,7 @@
 }
 
 // <length-percentage>
-@property --ui-datetime-arrow-size {
+@property --ui-datetime-icon-size {
 	syntax: "<length-percentage>";
 	inherits: true;
 	initial-value: 0px;

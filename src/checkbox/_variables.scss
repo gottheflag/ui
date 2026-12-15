@@ -1,8 +1,8 @@
 @layer base {
 	:root {
 		--ui-checkbox-size: 1rem;
-		--ui-checkbox-radius: var(--ui-radius, 0.375rem);
-		--ui-checkbox-gap: 0.5rem;
+		--ui-checkbox-radius: var(--ui-radius-sm, 0.25rem); // was the full radius: a 16px box with 6px corners reads as a radio
+		--ui-checkbox-gap: var(--ui-space-2, 0.5rem);
 		--ui-checkbox-border-width: var(--ui-border-width, 0.0625rem);
 
 		--ui-checkbox-bg: var(--ui-surface, Canvas);

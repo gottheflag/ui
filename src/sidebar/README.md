@@ -75,7 +75,9 @@ Place one `.ui-sidebar__toggle` checkbox directly inside `.ui-sidebar.ui-respons
 
 The checkbox must be a direct child of the Sidebar. The optional `.ui-sidebar__backdrop` label must immediately follow the Sidebar so the library can style its checked state. Every other associated label may live anywhere because `for` provides the connection.
 
-The library does not distinguish between “open” and “close” labels: both toggle the same checkbox, so consumers name and style them. At the docked breakpoint the checkbox state has no visual effect; consumers should hide any close-only label there. The focusable checkbox remains the native keyboard control.
+Items may also carry `.ui-btn`; the sidebar keeps its own alignment, height and padding for them.
+
+The library does not distinguish between "open" and "close" labels: both toggle the same checkbox, so consumers name and style them. At the docked breakpoint the checkbox state has no visual effect; consumers should hide any close-only label there. The focusable checkbox remains the native keyboard control.
 
 ## Customization
 

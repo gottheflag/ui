@@ -1,13 +1,13 @@
 @layer base {
 	:root {
-		--ui-avatar-xs: 1rem;
+		--ui-avatar-xs: 1.5rem;
 		--ui-avatar-sm: 2rem;
-		--ui-avatar-md: 2.25rem;
-		--ui-avatar-lg: 2.5rem;
+		--ui-avatar-md: 2.5rem;
+		--ui-avatar-lg: 3rem;
 		--ui-avatar-xl: 4rem;
 
 		--ui-avatar-size: var(--ui-avatar-sm);
-		--ui-avatar-radius: var(--ui-radius, 0.375rem);
+		--ui-avatar-radius: var(--ui-radius-full, 62rem);
 		--ui-avatar-bg: color-mix(
 			in oklch,
 			var(--ui-fg, CanvasText) 5%,

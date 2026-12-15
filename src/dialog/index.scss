@@ -27,15 +27,21 @@ $default-size: sm;
 @layer base {
 	@scope (dialog) {
 		:scope {
+			// Centred by the box model, not by top/left 50% + translate: the
+			// UA gives a modal dialog `inset: 0`, and with `left: 50%` plus a
+			// width the box was over-constrained; in RTL the browser drops
+			// `left` and the dialog stuck to the right edge. `inset: 0` +
+			// `margin: auto` centres in both directions and never lands on a
+			// half pixel (no blurry text).
 			position: fixed;
-			top: 50%;
-			left: 50%;
-			translate: -50% -50%;
+			inset: 0;
+			margin: auto;
+			block-size: fit-content;
 
 			box-sizing: border-box;
 			display: none;
 			flex-direction: column;
-			gap: var(--ui-dialog-gap, 0.875rem);
+			gap: var(--ui-dialog-gap, 1rem);
 
 			inline-size: map.get($sizes, $default-size);
 			max-inline-size: calc(
@@ -49,6 +55,7 @@ $default-size: sm;
 					var(--ui-dialog-viewport-offset, 1rem)
 			);
 			padding: var(--ui-dialog-padding, 1.5rem);
+			@include ui.nested-radius(var(--ui-dialog-radius, 1rem), var(--ui-dialog-padding, 1.5rem), var(--ui-dialog-border-width, 0.0625rem));
 
 			overflow: hidden;
 			overscroll-behavior: contain;
@@ -64,13 +71,16 @@ $default-size: sm;
 			align-items: center;
 			justify-content: space-between;
 			flex-wrap: wrap;
-			gap: var(--ui-dialog-footer-gap, 0.3125rem);
+			gap: var(--ui-dialog-footer-gap, 0.5rem);
 			min-inline-size: 0;
 			padding: var(--ui-dialog-header-padding, 0);
 		}
 
 		:scope > section {
 			flex: 1 1 auto;
+			// Taller than the font's own box, so one line of text never
+			// overflows by a pixel and shows a scrollbar.
+			line-height: var(--ui-dialog-content-line-height, 1.5);
 			min-inline-size: 0;
 			min-block-size: 0;
 			overflow-y: auto;
@@ -84,7 +94,7 @@ $default-size: sm;
 			align-items: center;
 			justify-content: flex-end;
 			flex-wrap: wrap;
-			gap: var(--ui-dialog-footer-gap, 0.3125rem);
+			gap: var(--ui-dialog-footer-gap, 0.5rem);
 			min-inline-size: 0;
 			padding: var(--ui-dialog-footer-padding, 0);
 		}
@@ -150,7 +160,7 @@ $default-size: sm;
 
 		:scope > section {
 			color: var(--ui-dialog-content, GrayText);
-			font-size: 0.875rem;
+			font-size: 1rem;
 		}
 
 		@each $size, $inline-size in $sizes {

@@ -407,13 +407,27 @@ $dock-breakpoint: 64rem;
 		}
 	}
 
+	// An item may also carry .ui-btn. The button layer centres its content and
+	// sizes it on the button scale; the sidebar keeps its own alignment,
+	// height, padding and gap. Unscoped so the collapsed rule below (same
+	// specificity, later) still wins.
+	.ui-sidebar > nav .ui-sidebar__item.ui-btn {
+		justify-content: flex-start;
+		gap: var(--ui-sidebar-item-gap, 0.625rem);
+		inline-size: 100%;
+		block-size: auto;
+		min-block-size: var(--ui-sidebar-item-block-size, 2.5rem);
+		padding-inline: var(--ui-sidebar-item-padding, 0.75rem);
+	}
+
 	@container ui-sidebar (inline-size <= 5rem) {
 		.ui-sidebar > :is(header, footer) {
 			justify-content: center;
 		}
 
 		.ui-sidebar > nav > :is(a, button),
-		.ui-sidebar > nav .ui-sidebar__item {
+		.ui-sidebar > nav .ui-sidebar__item,
+		.ui-sidebar > nav .ui-sidebar__item.ui-btn {
 			justify-content: center;
 			padding-inline: 0.5rem;
 		}

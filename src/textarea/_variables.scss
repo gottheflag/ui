@@ -2,8 +2,7 @@
 	:root {
 		--ui-textarea-border-width: var(--ui-border-width, 0.0625rem);
 		--ui-textarea-border: var(--ui-border, ButtonBorder);
-		--ui-textarea-radius: var(--ui-radius, 0.375rem);
-		--ui-textarea-padding: 0.25rem 0.75rem;
+		--ui-textarea-radius: var(--ui-radius, 0.5rem);
 		--ui-textarea-bg: color-mix(in oklch,
 				Field 10%,
 				var(--ui-surface, Canvas));

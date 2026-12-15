@@ -65,19 +65,7 @@
 }
 
 // <length-percentage>
-@property --ui-select-block-size {
-	syntax: "<length-percentage>";
-	inherits: true;
-	initial-value: 0px;
-}
-
 @property --ui-select-border-width {
-	syntax: "<length-percentage>";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-select-checkmark-size {
 	syntax: "<length-percentage>";
 	inherits: true;
 	initial-value: 0px;
@@ -90,12 +78,6 @@
 }
 
 @property --ui-select-item-gap {
-	syntax: "<length-percentage>";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-select-option-gap {
 	syntax: "<length-percentage>";
 	inherits: true;
 	initial-value: 0px;
@@ -120,37 +102,6 @@
 }
 
 // <length-percentage>+
-@property --ui-select-item-padding-block {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-select-item-padding-inline {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-select-option-padding {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-select-padding-block {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}
-
-@property --ui-select-padding-inline {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}
-
-// normal | <number> | <length-percentage>
 @property --ui-select-line-height {
 	syntax: "normal | <number> | <length-percentage>";
 	inherits: true;

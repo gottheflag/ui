@@ -5,36 +5,47 @@
 @use "../mixins" as ui;
 @forward "variables";
 
+// Sizes come from the shared control scale (24/32/40/48px), the same one
+// inputs, selects and UIX fields use, so a row of mixed controls lines up.
+// Padding is derived, not written: the inline padding is the block padding
+// plus half the leading the line box adds above and below the capitals
+// (`(1lh - 1cap) / 2`), so the gap around the text looks equal on all sides.
 $sizes: (
 	xs: (
-		block-size: var(--ui-button-xs-block-size, 1.75rem),
-		padding-inline: var(--ui-button-xs-padding-inline, 0.5rem),
-		font-size: var(--ui-button-xs-font-size, 0.75rem),
-		line-height: var(--ui-button-xs-line-height, 1rem)
+		block-size: var(--ui-button-xs-block-size, var(--ui-control-xs, 1.5rem)),
+		font-size: var(--ui-button-xs-font-size, var(--ui-text-xs, 0.75rem)),
+		line-height: var(--ui-button-xs-line-height, var(--ui-text-xs-lh, 1rem)),
+		icon: var(--ui-icon-xs, 0.75rem),
+		radius: var(--ui-radius-sm, 0.25rem)
 	),
 	sm: (
-		block-size: var(--ui-button-sm-block-size, 2.25rem),
-		padding-inline: var(--ui-button-sm-padding-inline, 0.75rem),
-		font-size: var(--ui-button-sm-font-size, 0.875rem),
-		line-height: var(--ui-button-sm-line-height, 1.25rem)
+		block-size: var(--ui-button-sm-block-size, var(--ui-control-sm, 2rem)),
+		font-size: var(--ui-button-sm-font-size, var(--ui-text-sm, 0.875rem)),
+		line-height: var(--ui-button-sm-line-height, var(--ui-text-sm-lh, 1.25rem)),
+		icon: var(--ui-icon-sm, 1rem),
+		radius: var(--ui-radius, 0.5rem)
 	),
 	md: (
-		block-size: var(--ui-button-md-block-size, 2.5rem),
-		padding-inline: var(--ui-button-md-padding-inline, 1rem),
-		font-size: var(--ui-button-md-font-size, 0.875rem),
-		line-height: var(--ui-button-md-line-height, 1.25rem)
+		block-size: var(--ui-button-md-block-size, var(--ui-control-md, 2.5rem)),
+		font-size: var(--ui-button-md-font-size, var(--ui-text-sm, 0.875rem)),
+		line-height: var(--ui-button-md-line-height, var(--ui-text-sm-lh, 1.25rem)),
+		icon: var(--ui-icon-md, 1rem),
+		radius: var(--ui-radius, 0.5rem)
 	),
 	lg: (
-		block-size: var(--ui-button-lg-block-size, 2.75rem),
-		padding-inline: var(--ui-button-lg-padding-inline, 1.5rem),
-		font-size: var(--ui-button-lg-font-size, 0.9375rem),
-		line-height: var(--ui-button-lg-line-height, 1.375rem)
+		block-size: var(--ui-button-lg-block-size, var(--ui-control-lg, 3rem)),
+		font-size: var(--ui-button-lg-font-size, var(--ui-text-md, 1rem)),
+		line-height: var(--ui-button-lg-line-height, var(--ui-text-md-lh, 1.5rem)),
+		icon: var(--ui-icon-lg, 1.25rem),
+		radius: var(--ui-radius, 0.5rem)
 	)
 );
 
 $default-size: md;
 $placements: (start, center, end);
-$variants: (success, info, warning, error);
+$variants: (primary, accent, success, info, warning, error);
+// `primary` is the strong neutral (--ui-primary); `accent` is the brand colour.
+$on: (primary: var(--ui-on-primary, Canvas), accent: var(--ui-on-accent, white), success: var(--ui-on-success, white), info: var(--ui-on-info, white), warning: var(--ui-on-warning, black), error: var(--ui-on-error, white));
 
 @layer reset {
 	button {
@@ -80,9 +91,18 @@ $variants: (success, info, warning, error);
 	}
 
 	:where(button, a.ui-btn) {
-		block-size: map.get($sizes, $default-size, block-size);
+		--_ui-h: #{map.get($sizes, $default-size, block-size)};
+		--_ui-r: #{map.get($sizes, $default-size, radius)};
+		// Optical padding: py is the space above the text box; px adds half the
+		// leading so the gap beside the capitals equals the gap above them.
+		--_ui-py: calc((var(--_ui-h) - 1lh) / 2);
+		--_ui-px: var(--ui-button-padding-inline, round(nearest, calc(var(--_ui-py) + (1lh - 1cap) / 2 + var(--ui-space-1, 0.25rem)), 1px));
+
+		block-size: var(--_ui-h);
+		min-inline-size: var(--_ui-h);
 		padding-block: 0;
-		padding-inline: map.get($sizes, $default-size, padding-inline);
+		padding-inline: var(--_ui-px);
+		justify-content: center;
 
 		font-size: map.get($sizes, $default-size, font-size);
 		line-height: map.get($sizes, $default-size, line-height);
@@ -90,7 +110,41 @@ $variants: (success, info, warning, error);
 
 		border: var(--ui-button-border-width, 0.0625rem) solid
 			var(--ui-button-border, ButtonBorder);
-		border-radius: var(--ui-button-radius, 0.25rem);
+		// Concentric inside cards/dialogs/menus (they publish --ui-nested-radius),
+		// the size's own radius elsewhere. --ui-button-radius still wins.
+		border-radius: var(--ui-button-radius, var(--ui-nested-radius, var(--_ui-r)));
+
+		@include ui.icon-slot(var(--_ui-h), #{map.get($sizes, $default-size, icon)});
+
+		// Icon-only buttons are square. Give them an aria-label.
+		&.ui-icon-only {
+			inline-size: var(--_ui-h);
+			padding-inline: 0;
+		}
+
+		&.ui-pill {
+			border-radius: var(--ui-radius-full, 62rem);
+		}
+
+		// Loading: keep the width, hide the label, show a spinner, block clicks.
+		&[aria-busy="true"] {
+			position: relative;
+			color: transparent;
+			pointer-events: none;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				margin: auto;
+				inline-size: var(--_ui-icon);
+				block-size: var(--_ui-icon);
+				border: 0.125rem solid var(--ui-button-fg, ButtonText);
+				border-inline-end-color: transparent;
+				border-radius: 50%;
+				animation: ui-button-spin 700ms linear infinite;
+			}
+		}
 
 		background-color: var(--ui-button-bg, ButtonFace);
 		color: var(--ui-button-fg, ButtonText);
@@ -108,24 +162,16 @@ $variants: (success, info, warning, error);
 
 		@each $variant in $variants {
 			&.ui-#{$variant}:not(:disabled):not([aria-disabled="true"]) {
-				--ui-button-bg: var(
-					--ui-#{$variant},
-					var(--ui-button-base-bg, ButtonFace)
-				);
-				--ui-button-border: var(
-					--ui-#{$variant},
-					var(--ui-button-base-border, ButtonBorder)
-				);
-				--ui-button-ring: var(
-					--ui-#{$variant},
-					var(--ui-button-base-ring, Highlight)
-				);
+				--_ui-variant: var(--ui-#{$variant}, var(--ui-accent, AccentColor));
+				--ui-button-bg: var(--_ui-variant);
+				// Solid variants get a readable text colour computed from the
+				// variant colour (before: the page text colour, e.g. black on red).
+				--ui-button-fg: #{map.get($on, $variant)};
+				--ui-button-border: var(--_ui-variant);
+				--ui-button-ring: var(--_ui-variant);
 
 				&:is(.ui-outline, .ui-dashed, .ui-ghost, .ui-subtle) {
-					--ui-button-fg: var(
-						--ui-#{$variant},
-						var(--ui-button-base-fg, ButtonText)
-					);
+					--ui-button-fg: var(--_ui-variant);
 				}
 			}
 		}
@@ -183,8 +229,9 @@ $variants: (success, info, warning, error);
 
 		@each $name, $props in $sizes {
 			&.ui-#{$name} {
-				block-size: map.get($props, block-size);
-				padding-inline: map.get($props, padding-inline);
+				--_ui-h: #{map.get($props, block-size)};
+				--_ui-r: #{map.get($props, radius)};
+				--_ui-icon: #{map.get($props, icon)};
 				font-size: map.get($props, font-size);
 				line-height: map.get($props, line-height);
 			}
@@ -311,4 +358,60 @@ $variants: (success, info, warning, error);
 		}
 	}
 
+}
+
+@keyframes ui-button-spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+// Button group: joined buttons with one outer radius.
+@layer components {
+	// A row of joined controls (field + button, segmented buttons).
+	//
+	// Corners and seams follow the GROUP's direction, not each part's: a
+	// `dir="ltr"` field (a key, a URL) inside an RTL group used to round its
+	// inner corner and square its outer one. Parts don't overlap: each part
+	// after the first drops its start border, so the seam is one line and
+	// never changes colour when a neighbour is hovered (before: -1px overlap
+	// plus z-index on hover mixed the two borders).
+	.ui-group {
+		--_ui-g: var(--ui-border-width, 0.0625rem);
+		display: inline-flex;
+		align-items: stretch;
+		gap: 0; // the seams depend on the parts touching
+		border-radius: var(--ui-group-radius, var(--ui-radius, 0.5rem));
+
+		& > :where(button, a.ui-btn, input, select) {
+			margin: 0;
+		}
+
+		&:dir(ltr) > :where(button, a.ui-btn, input, select) {
+			&:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left-width: 0; }
+			&:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+		}
+
+		&:dir(rtl) > :where(button, a.ui-btn, input, select) {
+			&:not(:first-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-width: 0; }
+			&:not(:last-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+		}
+
+		// Focus belongs to the group: one ring around the whole row. The
+		// part itself draws nothing extra — a focused button only gets its
+		// hover tint, a focused field nothing (the ring already says where
+		// the keyboard is, and a second border doubled the line).
+		&:has(> :focus-visible) {
+			outline: var(--ui-ring-width, 0.125rem) solid var(--ui-ring, Highlight);
+			outline-offset: var(--ui-group-ring-offset, var(--ui-ring-offset, 0.0625rem));
+		}
+
+		& > :where(button, a.ui-btn, input, select):focus-visible {
+			outline: none;
+		}
+
+		& > :where(button, a.ui-btn):focus-visible {
+			background-image: linear-gradient(color-mix(in oklch, currentColor var(--ui-group-focus-tint, 8%), transparent) 0 0);
+		}
+	}
 }

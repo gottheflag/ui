@@ -1,7 +1,7 @@
 @layer base {
 	:root {
-		--ui-input-radius: var(--ui-radius, 0.375rem);
-		--ui-input-gap: 0.25rem;
+		--ui-input-radius: var(--ui-radius, 0.5rem);
+		--ui-input-gap: var(--ui-space-1, 0.25rem);
 		--ui-input-border-width: var(--ui-border-width, 0.0625rem);
 		--ui-input-border: var(--ui-border, ButtonBorder);
 		--ui-input-bg: color-mix(in oklch,
@@ -26,29 +26,21 @@
 		);
 		--ui-input-disabled-cursor: var(--ui-disabled-cursor, not-allowed);
 
-		--ui-input-xs-padding-inline: 0.5rem;
-		--ui-input-xs-padding-block: 0.25rem;
-		--ui-input-xs-font-size: 0.75rem;
-		--ui-input-xs-line-height: 0.875rem;
 
-		--ui-input-sm-padding-inline: 0.75rem;
-		--ui-input-sm-padding-block: 0.375rem;
-		--ui-input-sm-font-size: 0.875rem;
-		--ui-input-sm-line-height: 1rem;
 
-		--ui-input-md-padding-inline: 1rem;
-		--ui-input-md-padding-block: 0.5rem;
-		--ui-input-md-font-size: 1rem;
-		--ui-input-md-line-height: 1.25rem;
 
-		--ui-input-lg-padding-inline: 1.25rem;
-		--ui-input-lg-padding-block: 0.625rem;
-		--ui-input-lg-font-size: 1.25rem;
-		--ui-input-lg-line-height: 1.5rem;
 
-		--ui-input-xl-padding-inline: 1.5rem;
-		--ui-input-xl-padding-block: 0.75rem;
-		--ui-input-xl-font-size: 1.5rem;
-		--ui-input-xl-line-height: 1.75rem;
+
+		// Exported for UIX fields, which size themselves with padding: these
+		// are derived from the control height, so a <uix-datetime> is exactly
+		// as tall as an <input> (40px), not hand-written numbers.
+		--ui-input-md-font-size: var(--ui-text-sm, 0.875rem);
+		--ui-input-md-line-height: var(--ui-text-sm-lh, 1.25rem);
+		// <uix-datetime>'s segments are 22px tall (not the 20px line height),
+		// so its padding is derived from 22px to land on 40px. Reported in
+		// CHANGES.md; switch to --ui-text-sm-lh once UIX uses that token.
+		--ui-input-md-padding-block: calc((var(--ui-control-md, 2.5rem) - 1.375rem - 2 * var(--ui-input-border-width, 0.0625rem)) / 2);
+		// Same rule as the native field: (height − cap height) / 2 − border.
+		--ui-input-md-padding-inline: round(nearest, calc((var(--ui-control-md, 2.5rem) - 0.7 * var(--ui-text-sm, 0.875rem)) / 2 - var(--ui-input-border-width, 0.0625rem)), 1px);
 	}
 }

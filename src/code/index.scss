@@ -6,10 +6,13 @@
 @layer base {
     :not(pre) > code {
         box-sizing: border-box;
-        display: inline-block;
+        display: inline;
+        // em-based: follows the text it sits in; inline so it wraps with it.
         padding:
-            var(--ui-code-padding-block, 0.125rem)
-            var(--ui-code-padding-inline, 0.375rem);
+            var(--ui-code-padding-block, 0.1em)
+            var(--ui-code-padding-inline, 0.35em);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
 
         font-family: var(
             --ui-code-font-family,
@@ -18,7 +21,7 @@
         font-size: var(--ui-code-font-size, 0.875em);
         line-height: 1.4;
 
-        border-radius: var(--ui-code-radius, 0.25rem);
+        border-radius: var(--ui-code-radius, 0.3em);
     }
 }
 

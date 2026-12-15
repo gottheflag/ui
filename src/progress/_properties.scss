@@ -5,12 +5,6 @@
 	initial-value: transparent;
 }
 
-@property --ui-progress-border {
-	syntax: "<color>";
-	inherits: true;
-	initial-value: transparent;
-}
-
 @property --ui-progress-value {
 	syntax: "<color>";
 	inherits: true;
@@ -18,12 +12,6 @@
 }
 
 // <length-percentage>
-@property --ui-progress-border-width {
-	syntax: "<length-percentage>";
-	inherits: true;
-	initial-value: 0px;
-}
-
 @property --ui-progress-height {
 	syntax: "<length-percentage>";
 	inherits: true;

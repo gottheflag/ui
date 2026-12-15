@@ -1,8 +1,8 @@
 @layer base {
 	:root {
-		--ui-datetime-arrow-size: 1rem;
-		--ui-datetime-arrow: var(--ui-input-fg, FieldText);
+		--ui-datetime-icon-size: var(--ui-icon-md, 1rem);
+		--ui-datetime-icon: color-mix(in oklch, var(--ui-input-fg, FieldText) 60%, transparent);
 		--ui-datetime-gap: 0;
-		--ui-datetime-separator: var(--ui-input-fg, FieldText);
+		--ui-datetime-separator: color-mix(in oklch, var(--ui-input-fg, FieldText) 60%, transparent);
 	}
 }

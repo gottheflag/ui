@@ -130,12 +130,6 @@
 	initial-value: 0px;
 }
 
-@property --ui-sidebar-radius {
-	syntax: "<length-percentage>";
-	inherits: true;
-	initial-value: 0px;
-}
-
 @property --ui-sidebar-viewport-offset {
 	syntax: "<length-percentage>";
 	inherits: true;

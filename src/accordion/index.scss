@@ -120,26 +120,23 @@
 			}
 		}
 
+		// Same meaning as on buttons: outline = the line, no fill; ghost =
+		// neither line nor fill, open or not (before: ghost painted a
+		// background when open or hovered, and outline kept only a bottom
+		// rule). Ghost marks the pointer on the summary only.
+		:scope.ui-outline {
+			background-color: transparent;
+		}
+
 		:scope.ui-ghost {
 			border-color: transparent;
 			background-color: transparent;
 		}
 
-		:scope.ui-ghost[open] {
-			background-color: var(--ui-accordion-bg, Canvas);
-		}
-
 		@include ui.hover {
-			:scope.ui-ghost {
-				background-color: var(--ui-accordion-bg, Canvas);
+			:scope.ui-ghost > summary:hover {
+				background-color: var(--ui-accordion-ghost-hover-bg, color-mix(in oklch, currentColor 5%, transparent));
 			}
-		}
-
-		:scope.ui-outline {
-			border-block-start-color: transparent;
-			border-inline-color: transparent;
-			border-radius: 0;
-			background-color: transparent;
 		}
 	}
 }

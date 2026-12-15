@@ -1,13 +1,13 @@
 @layer base {
 	:root {
-		--ui-radio-size: 1.125rem;
-		--ui-radio-checked-size: 0.25rem;
+		--ui-radio-size: 1rem; // was 18px next to 16px checkboxes
+		--ui-radio-checked-size: 0.3125rem;
 		--ui-radio-checked: var(--ui-accent, SelectedItem);
 
 		--ui-radio-bg: var(--ui-surface, Canvas);
 		--ui-radio-border: var(--ui-border, ButtonBorder);
 		--ui-radio-border-width: var(--ui-border-width, 0.0625rem);
-		--ui-radio-radius: calc(var(--ui-radius, 0.375rem) * 2);
+		--ui-radio-radius: 50%; // was radius × 2: a rounded square when --ui-radius is small
 
 		--ui-radio-disabled-fg: var(--ui-disabled-fg, GrayText);
 		--ui-radio-disabled-border: var(--ui-disabled-border, GrayText);
@@ -18,7 +18,7 @@
 		--ui-radio-ring-width: var(--ui-ring-width, 0.125rem);
 		--ui-radio-ring-offset: var(--ui-ring-offset, 0.0625rem);
 
-		--ui-radio-gap: 0.5rem;
+		--ui-radio-gap: var(--ui-space-2, 0.5rem);
 	}
 
 	@media (prefers-reduced-transparency: reduce) {

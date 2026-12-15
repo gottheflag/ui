@@ -4,23 +4,23 @@
 		--ui-sidebar-fg: var(--ui-fg, CanvasText);
 		--ui-sidebar-border: var(--ui-border, ButtonBorder);
 		--ui-sidebar-border-width: var(--ui-border-width, 0.0625rem);
-		--ui-sidebar-radius: var(--ui-radius, 0.375rem);
 
-		--ui-sidebar-padding: 0.75rem;
+		--ui-sidebar-padding: var(--ui-space-3, 0.75rem);
 		--ui-sidebar-gap: 0.25rem;
 		--ui-sidebar-group-gap: 1rem;
 		--ui-sidebar-group-label-fg: var(--ui-muted, GrayText);
-		--ui-sidebar-group-label-font-size: 0.6875rem;
-		--ui-sidebar-group-label-font-weight: 650;
+		--ui-sidebar-group-label-font-size: var(--ui-text-xs, 0.75rem);
+		--ui-sidebar-group-label-font-weight: 600;
 
 		--ui-sidebar-width: 16rem;
-		--ui-sidebar-collapsed-width: 4.25rem;
+		// Rail = padding + one square item + padding: 12 + 40 + 12 = 64px (was 68px).
+		--ui-sidebar-collapsed-width: calc(var(--ui-sidebar-padding) * 2 + var(--ui-sidebar-item-block-size));
 		--ui-sidebar-viewport-offset: 1rem;
 
 		--ui-sidebar-item-block-size: 2.5rem;
-		--ui-sidebar-item-gap: 0.625rem;
-		--ui-sidebar-item-padding: 0.75rem;
-		--ui-sidebar-item-radius: var(--ui-radius, 0.375rem);
+		--ui-sidebar-item-gap: var(--ui-space-3, 0.75rem);
+		--ui-sidebar-item-padding: calc((var(--ui-sidebar-item-block-size) - var(--ui-sidebar-icon-size)) / 2);
+		--ui-sidebar-item-radius: var(--ui-radius, 0.5rem);
 		--ui-sidebar-item-hover: color-mix(
 			in oklch,
 			var(--ui-sidebar-fg, CanvasText) 5%,
@@ -35,7 +35,8 @@
 		--ui-sidebar-item-current-indicator-width: 0.125rem;
 		--ui-sidebar-item-disabled-opacity: 0.55;
 
-		--ui-sidebar-icon-size: 1.125rem;
+		// Icon centred in a square of the item height: padding = (40 − 16) / 2 = 12px = item padding.
+		--ui-sidebar-icon-size: var(--ui-icon-md, 1rem);
 
 		--ui-sidebar-motion-speed: var(--ui-animation-speed, 150ms);
 		--ui-sidebar-motion-easing: var(--ui-animation-easing, ease);

@@ -1,0 +1,92 @@
+@use "../layers";
+
+// Field: a label, a control, an optional hint and an error, spaced on the
+// grid. The platform had to write this itself (`field`, `field-grid`
+// utilities); every form needs it, so it belongs in the library.
+//
+// <div class="ui-field">
+//   <label for="name">Name <span class="ui-field-optional">Optional</span></label>
+//   <input id="name" aria-describedby="name-hint">
+//   <p class="ui-field-hint" id="name-hint">Shown on your profile.</p>
+//   <p class="ui-field-error" id="name-error">Required.</p>
+// </div>
+@layer components {
+	.ui-field {
+		display: grid;
+		align-content: start;
+		gap: var(--ui-space-2, 0.5rem);
+		min-inline-size: 0;
+
+		& > label,
+		& > .ui-field-label {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: var(--ui-space-2, 0.5rem);
+			font-size: var(--ui-text-sm, 0.875rem);
+			line-height: var(--ui-text-sm-lh, 1.25rem);
+			font-weight: 500;
+			color: var(--ui-fg, CanvasText);
+		}
+
+		& > :where(input:not([type="checkbox"], [type="radio"]), select, textarea, [class*="uix-"], uix-search, uix-datetime, uix-combobox, uix-password, uix-tags, uix-otp, uix-color, uix-number) {
+			inline-size: 100%;
+			min-inline-size: 0;
+		}
+
+		// Hint and error sit 4px under the control (8px gap − 4px).
+		& > :is(.ui-field-hint, .ui-field-error) {
+			margin: calc(var(--ui-space-1, 0.25rem) * -1) 0 0;
+			font-size: var(--ui-text-xs, 0.75rem);
+			line-height: var(--ui-text-xs-lh, 1rem);
+		}
+
+		& > .ui-field-hint {
+			color: var(--ui-muted, GrayText);
+		}
+
+		& > .ui-field-error {
+			color: var(--ui-error, red);
+		}
+
+		& > .ui-field-error:empty {
+			display: none;
+		}
+
+		& .ui-field-optional {
+			font-size: var(--ui-text-xs, 0.75rem);
+			font-weight: 400;
+			color: var(--ui-muted, GrayText);
+		}
+	}
+
+	// Inline choice: checkbox/radio + label (+ description under the label).
+	.ui-field-check {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: start;
+		column-gap: var(--ui-space-2, 0.5rem);
+		row-gap: var(--ui-space-1, 0.25rem);
+		font-size: var(--ui-text-sm, 0.875rem);
+		line-height: var(--ui-text-sm-lh, 1.25rem);
+
+		// Centre a 16px box on the first 20px line.
+		& > input {
+			margin-block: calc((var(--ui-text-sm-lh, 1.25rem) - 1rem) / 2) 0;
+		}
+
+		& > .ui-field-hint {
+			grid-column: 2;
+			font-size: var(--ui-text-xs, 0.75rem);
+			line-height: var(--ui-text-xs-lh, 1rem);
+			color: var(--ui-muted, GrayText);
+		}
+	}
+
+	// Responsive columns of fields: as many 14rem columns as fit.
+	.ui-field-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: var(--ui-space-4, 1rem);
+	}
+}

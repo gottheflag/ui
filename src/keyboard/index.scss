@@ -3,33 +3,56 @@
 @use "../layers";
 @forward "variables";
 
+// <kbd>: one element, three rules (no pixels, fits in the line, any colour).
 @layer base {
 	kbd {
 		box-sizing: border-box;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--ui-keyboard-gap, 0.25rem);
-
-		min-inline-size: var(--ui-keyboard-block-size, 1.25rem);
-		inline-size: fit-content;
-		block-size: var(--ui-keyboard-block-size, 1.25rem);
-		padding: var(--ui-keyboard-padding, 0.25rem);
-
-		font-size: var(--ui-keyboard-font-size, 0.75rem);
+		gap: 0.25em;
+		min-inline-size: 1.6em;
+		padding-inline: 0.35em;
+		// Sits inside the line box without pushing lines apart: smaller text
+		// (0.8em) and a height that stays under the surrounding line height.
+		font-size: 0.8em;
+		line-height: 1.5;
+		font-family: inherit;
+		font-weight: 500;
 		text-align: center;
 		white-space: nowrap;
 		user-select: none;
+		vertical-align: 0.1em;
 	}
 }
 
 @layer components {
 	kbd {
-		border: var(--ui-keyboard-border-width, 0.0625rem) solid
-			var(--ui-keyboard-border, ButtonBorder);
-		border-radius: var(--ui-keyboard-radius, 0.25rem);
-		background-color: var(--ui-keyboard-bg, Canvas);
-		color: var(--ui-keyboard-fg, CanvasText);
-		font-weight: 500;
+		// The edge and the light lip are derived from the face colour, so a
+		// coloured key (style="--ui-keyboard-face: gold") stays a key.
+		--_ui-lip: color-mix(in oklch, var(--ui-keyboard-face) 70%, white);
+		--_ui-edge: color-mix(in oklch, var(--ui-keyboard-face) 75%, black);
+
+		border: max(1px, 0.0625em) solid var(--ui-keyboard-border);
+		border-block-end-width: max(1px, 0.15em);
+		border-block-end-color: var(--_ui-edge);
+		border-radius: 0.3em;
+		background-color: var(--ui-keyboard-face);
+		box-shadow: inset 0 max(1px, 0.06em) 0 var(--_ui-lip);
+		color: var(--ui-keyboard-fg);
+
+		@supports (color: oklch(from white l c h)) {
+			--_ui-lip: oklch(from var(--ui-keyboard-face) calc(l + 0.08) c h);
+			--_ui-edge: oklch(from var(--ui-keyboard-face) calc(l - 0.12) c h);
+			// Text picks black or white from the face's lightness.
+			// Kept in a custom property: Sass passes its value through as written.
+			--_ui-kfg: oklch(from var(--ui-keyboard-face) clamp(0, (0.62 - l) * 1000000, 1) 0 0);
+			color: var(--_ui-kfg);
+		}
+	}
+
+	:root[data-theme="dark"] kbd,
+	:root.dark kbd {
+		--_ui-lip: color-mix(in oklch, var(--ui-keyboard-face) 85%, white);
 	}
 }

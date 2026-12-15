@@ -1,14 +1,11 @@
 @layer base {
 	:root {
-		--ui-select-block-size: 2.5rem;
-		--ui-select-padding-inline: 0.875rem;
-		--ui-select-padding-block: 0.5rem;
 		--ui-select-font-size: 0.875rem;
 		--ui-select-line-height: 1.25rem;
 
 		--ui-select-border: var(--ui-border, ButtonBorder);
 		--ui-select-border-width: var(--ui-border-width, 0.0625rem);
-		--ui-select-radius: var(--ui-radius, 0.375rem);
+		--ui-select-radius: var(--ui-radius, 0.5rem);
 
 		--ui-select-bg: var(--ui-surface, Field);
 		--ui-select-fg: var(--ui-fg, FieldText);
@@ -36,11 +33,6 @@
 
 		--ui-select-arrow: var(--ui-fg, FieldText);
 		--ui-select-item-gap: 0.5rem;
-		--ui-select-item-padding-block: 0.5rem;
-		--ui-select-item-padding-inline: 0.625rem;
-		--ui-select-checkmark-size: 0.875rem;
-		--ui-select-option-padding: 0.375rem;
-		--ui-select-option-gap: 0.25rem;
 		--ui-select-option-shadow: var(--ui-shadow, none);
 	}
 }

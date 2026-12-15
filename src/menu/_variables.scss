@@ -1,13 +1,14 @@
 @layer base {
 	:root {
-		--ui-menu-radius: var(--ui-radius, 0.375rem);
-		--ui-menu-padding: 0.5rem;
-		--ui-menu-item-radius: calc(var(--ui-radius, 0.375rem) / 1.5);
+		--ui-menu-radius: var(--ui-radius-lg, 0.75rem);
+		--ui-menu-padding: var(--ui-space-1, 0.25rem);
+		// Concentric with the menu: menu radius − menu padding − border (was radius ÷ 1.5).
+		--ui-menu-item-radius: max(calc(var(--ui-menu-radius) - var(--ui-menu-padding) - var(--ui-menu-border-width, 0.0625rem)), calc(var(--ui-menu-radius) / 2));
 		--ui-menu-gap: 0.5rem;
-		--ui-menu-divider-gap: 0.1875rem;
+		--ui-menu-divider-gap: var(--ui-space-1, 0.25rem);
 		--ui-menu-item-gap: 0.5rem;
 		--ui-menu-spacing: 0.0625rem;
-		--ui-menu-item-padding: 0.75rem;
+		--ui-menu-item-padding: var(--ui-space-3, 0.75rem);
 		--ui-menu-item-block-size: 2rem;
 		--ui-menu-viewport-offset: 0.5rem;
 

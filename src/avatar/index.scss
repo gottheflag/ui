@@ -27,7 +27,9 @@ $sizes: (
 		object-fit: cover;
 		text-align: center;
 		text-transform: uppercase;
-		font-size: calc(var(--ui-avatar-size, 2rem) / 2);
+		// 40% of the box, not 50%: initials read as a label, not a shout.
+		font-size: calc(var(--ui-avatar-size, 2rem) * 0.4);
+		font-weight: 600;
 
 		user-select: none;
 		-webkit-user-drag: none;

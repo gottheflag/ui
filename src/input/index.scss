@@ -5,37 +5,15 @@
 @use "../mixins" as ui;
 @forward "variables";
 
+// Inputs share the control scale with buttons and selects: an input and a
+// button side by side are the same height (before: 38px vs 40px, and 30px vs
+// 36px for `sm`). Height is set on the box; padding is derived from it.
 $sizes: (
-	xs: (
-		padding-inline: var(--ui-input-xs-padding-inline, 0.5rem),
-		padding-block: var(--ui-input-xs-padding-block, 0.25rem),
-		font-size: var(--ui-input-xs-font-size, 0.75rem),
-		line-height: var(--ui-input-xs-line-height, 0.875rem)
-	),
-	sm: (
-		padding-inline: var(--ui-input-sm-padding-inline, 0.75rem),
-		padding-block: var(--ui-input-sm-padding-block, 0.375rem),
-		font-size: var(--ui-input-sm-font-size, 0.875rem),
-		line-height: var(--ui-input-sm-line-height, 1rem)
-	),
-	md: (
-		padding-inline: var(--ui-input-md-padding-inline, 1rem),
-		padding-block: var(--ui-input-md-padding-block, 0.5rem),
-		font-size: var(--ui-input-md-font-size, 1rem),
-		line-height: var(--ui-input-md-line-height, 1.25rem)
-	),
-	lg: (
-		padding-inline: var(--ui-input-lg-padding-inline, 1.25rem),
-		padding-block: var(--ui-input-lg-padding-block, 0.625rem),
-		font-size: var(--ui-input-lg-font-size, 1.25rem),
-		line-height: var(--ui-input-lg-line-height, 1.5rem)
-	),
-	xl: (
-		padding-inline: var(--ui-input-xl-padding-inline, 1.5rem),
-		padding-block: var(--ui-input-xl-padding-block, 0.75rem),
-		font-size: var(--ui-input-xl-font-size, 1.5rem),
-		line-height: var(--ui-input-xl-line-height, 1.75rem)
-	)
+	xs: (h: var(--ui-control-xs, 1.5rem), font-size: var(--ui-input-xs-font-size, var(--ui-text-xs, 0.75rem)), line-height: var(--ui-input-xs-line-height, var(--ui-text-xs-lh, 1rem)), radius: var(--ui-radius-sm, 0.25rem)),
+	sm: (h: var(--ui-control-sm, 2rem), font-size: var(--ui-input-sm-font-size, var(--ui-text-sm, 0.875rem)), line-height: var(--ui-input-sm-line-height, var(--ui-text-sm-lh, 1.25rem)), radius: var(--ui-input-radius, 0.5rem)),
+	md: (h: var(--ui-control-md, 2.5rem), font-size: var(--ui-input-md-font-size, var(--ui-text-sm, 0.875rem)), line-height: var(--ui-input-md-line-height, var(--ui-text-sm-lh, 1.25rem)), radius: var(--ui-input-radius, 0.5rem)),
+	lg: (h: var(--ui-control-lg, 3rem), font-size: var(--ui-input-lg-font-size, var(--ui-text-md, 1rem)), line-height: var(--ui-input-lg-line-height, var(--ui-text-md-lh, 1.5rem)), radius: var(--ui-input-radius, 0.5rem)),
+	xl: (h: calc(var(--ui-unit, 0.25rem) * 14), font-size: var(--ui-input-xl-font-size, var(--ui-text-xl, 1.25rem)), line-height: var(--ui-input-xl-line-height, var(--ui-text-xl-lh, 1.75rem)), radius: var(--ui-radius-lg, 0.75rem))
 );
 
 $default-size: md;
@@ -66,17 +44,35 @@ $default-size: md;
 		align-items: center;
 		gap: var(--ui-input-gap, 0.25rem);
 
-		padding-block: map.get($sizes, $default-size, padding-block);
-		padding-inline: map.get($sizes, $default-size, padding-inline);
+		--_ui-h: #{map.get($sizes, $default-size, h)};
+		--_ui-r: #{map.get($sizes, $default-size, radius)};
+		block-size: var(--_ui-h);
+		padding-block: 0;
+		// Equal optical gap on every side: the side padding is the distance
+		// from the border to the top of the capitals, rounded to a whole
+		// pixel. (Buttons add a grid step on top; a field doesn't need it,
+		// it only made the text float away from the edge.)
+		padding-inline: var(--ui-input-padding-inline, round(nearest, calc((var(--_ui-h) - 1cap) / 2 - var(--ui-input-border-width, 0.0625rem)), 1px));
 
 		font-family: inherit;
 		font-size: map.get($sizes, $default-size, font-size);
 		line-height: map.get($sizes, $default-size, line-height);
 
-		border-radius: var(--ui-input-radius, 0.375rem);
+		border-radius: var(--ui-nested-radius, var(--_ui-r));
+
+		// iOS zooms the page into any field under 16px; keep 16px on touch.
+		@media (pointer: coarse) {
+			font-size: max(1rem, #{map.get($sizes, $default-size, font-size)});
+		}
 
 		&.ui-responsive {
 			field-sizing: content;
+		}
+
+		// A search field looks like every other field (Chrome painted it
+		// with its own white "searchfield" appearance).
+		&[type="search" i] {
+			appearance: none;
 		}
 
 		@include ui.focus-ring(
@@ -87,11 +83,16 @@ $default-size: md;
 
 		@each $name, $properties in $sizes {
 			&.ui-#{$name} {
-				padding-block: map.get($properties, padding-block);
-				padding-inline: map.get($properties, padding-inline);
+				--_ui-h: #{map.get($properties, h)};
+				--_ui-r: #{map.get($properties, radius)};
 				font-size: map.get($properties, font-size);
 				line-height: map.get($properties, line-height);
 			}
+		}
+
+		&[aria-invalid="true"] {
+			border-color: var(--ui-input-invalid-border, var(--ui-error, red));
+			--ui-input-ring: var(--ui-error, red);
 		}
 	}
 }

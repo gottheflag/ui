@@ -22,8 +22,8 @@ Add a consumer class when the change should affect only one instance:
 
 ```css
 .my-schedule {
-  --ui-datetime-arrow: #c84548;
-  --ui-datetime-arrow-size: 1.25rem;
+  --ui-datetime-icon: #c84548;
+  --ui-datetime-icon-size: 1.25rem;
 }
 ```
 

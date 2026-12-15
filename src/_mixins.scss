@@ -28,3 +28,53 @@
 		@content;
 	}
 }
+
+// ---------------------------------------------------------------- foundations
+
+// A box that contains other rounded boxes (card, dialog, menu, fieldset…).
+// It publishes the radius its children should use so their corners are
+// concentric with its own: inner = outer − inset (inset = padding + border).
+// When the inset gets large (≥ 2 × outer) concentricity no longer reads, so
+// children fall back to their own radius. Between those, the inner radius
+// never drops below half the outer one, so it never becomes a sharp corner.
+// See CHANGES.md § "Concentric radius".
+@mixin nested-radius($radius, $padding, $border: 0px) {
+	--ui-nested-radius: max(
+		calc(#{$radius} - #{$padding} - #{$border}),
+		calc(#{$radius} / 2)
+	);
+
+	@supports (inline-size: calc(1px * sign(1px))) {
+		--ui-nested-radius: calc(
+			clamp(0, sign(calc(#{$radius} * 2 - #{$padding} - #{$border})), 1)
+				* max(calc(#{$radius} - #{$padding} - #{$border}), calc(#{$radius} / 2))
+			+ (1 - clamp(0, sign(calc(#{$radius} * 2 - #{$padding} - #{$border})), 1))
+				* var(--ui-radius, 0.5rem)
+		);
+	}
+}
+
+// Leading/trailing icons inside a control. The icon is placed so that its
+// distance to the edge equals its distance to the top: the padding on the
+// icon side is (height − icon) / 2 instead of the text padding.
+@mixin icon-slot($height, $icon) {
+	--_ui-icon: #{$icon};
+
+	& > :is(svg, img, .ui-icon, [class^="gi-"], [class*=" gi-"]) {
+		flex: none;
+		inline-size: var(--_ui-icon);
+		block-size: var(--_ui-icon);
+		font-size: var(--_ui-icon);
+		line-height: 1;
+	}
+
+	&:not(.ui-icon-only):has(> :is(svg, img, .ui-icon, [class^="gi-"], [class*=" gi-"]):first-child) {
+		padding-inline-start: calc((#{$height} - var(--_ui-icon)) / 2);
+	}
+
+	// CSS cannot see text nodes: a lone icon next to bare text counts as
+	// leading. Wrap the label in a <span> to get a trailing icon corrected too.
+	&:not(.ui-icon-only):has(> :is(svg, img, .ui-icon, [class^="gi-"], [class*=" gi-"]):last-child:not(:only-child)) {
+		padding-inline-end: calc((#{$height} - var(--_ui-icon)) / 2);
+	}
+}

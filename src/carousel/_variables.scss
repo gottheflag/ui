@@ -16,3 +16,19 @@
 		--ui-carousel-duration: 5s;
 	}
 }
+// Slides: one item at a time, with arrows and dots, looping.
+@layer base {
+	:root {
+		--ui-slides-gap: var(--ui-space-4, 1rem);
+		--ui-slides-speed: 320ms;
+		--ui-slides-offset: 1.5rem;
+		--ui-slides-dot-size: 0.5rem;
+		--ui-slides-dot-active-size: 1.5rem;
+		--ui-slides-dot: color-mix(in oklch, var(--ui-fg, CanvasText) 22%, transparent);
+		--ui-slides-dot-active: var(--ui-accent, Highlight);
+		--ui-slides-arrow-size: var(--ui-control-md, 2.5rem);
+		--ui-slides-arrow-bg: transparent;
+		--ui-slides-arrow-border: var(--ui-border, ButtonBorder);
+		--ui-slides-arrow-fg: var(--ui-fg, CanvasText);
+	}
+}

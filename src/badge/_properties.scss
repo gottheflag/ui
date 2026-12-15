@@ -121,13 +121,6 @@
 }
 
 // <length-percentage>+
-@property --ui-badge-padding {
-	syntax: "<length-percentage>+";
-	inherits: true;
-	initial-value: 0px;
-}
-
-// <percentage>
 @property --ui-badge-subtle-bg-strength {
 	syntax: "<percentage>";
 	inherits: true;
